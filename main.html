@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RESHOP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@500;700&display=swap" rel="stylesheet"/>
+  
+  <style>
+    :root {
+      --bg: #fffdf7;
+      --primary: #ff914d;
+      --accent: #fff4e6;
+      --text: #1a1a1a;
+      --card: #ffffff;
+      --highlight: #ffe5b4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--primary), #ffcc70);
+      color: white;
+      padding: 60px 10vw;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.2rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: slideDown 1s ease forwards;
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+    }
+
+    @keyframes slideDown {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .sell-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      background-color: #e84c4f;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .sell-btn:hover {
+      background-color: #c83a3d;
+    }
+
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      background-color: var(--accent);
+      overflow: hidden;
+    }
+
+    .mySlides {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      padding: 60px 10vw;
+      flex-wrap: wrap;
+    }
+
+    .hero-img {
+      flex: 1;
+      min-width: 300px;
+      max-width: 700px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 25px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      border: 3px solid #e3f2f1;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .hero-text h2 {
+      font-size: 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 22px;
+      background-color: rgba(0, 0, 0, 0.4);
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .next { right: 10px; }
+    .prev { left: 10px; }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .dot-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .active, .dot:hover {
+      background-color: var(--primary);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 40px;
+      color: #222;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .reshop-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 60px 10vw 20px;
+      background-color: var(--accent);
+    }
+
+    .reshop-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .reshop-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .reshop-card h3 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .reshop-card p {
+      font-size: 1rem;
+      color: #444;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .steps-section {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+      padding: 60px 10vw 100px;
+      background-color: var(--accent);
+    }
+
+    .step {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .step.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .step-img {
+      flex: 1;
+      min-width: 280px;
+      max-width: 500px;
+    }
+
+    .step-img img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .step-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .step-number {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #e84c4f;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .step-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .step-text p {
+      font-size: 1.05rem;
+      color: #444;
+    }
+
+    @media (max-width: 768px) {
+      .mySlides {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 40px 6vw;
+      }
+
+      .hero-text h2 {
+        font-size: 2rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>RESHOP</h1>
+    <p>Shop the Past Perfect!</p>
+  </header>
+
+  <section class="slideshow-container">
+    <div class="mySlides">
+      <div class="hero-img">
+        <img src="https://www.tavinboutique.com/cdn/shop/products/image_50215b00-92fc-4edb-a079-193f608c0541_1024x683.jpg?v=1636589449" alt="What is RESHOP">
+      </div>
+      <div class="hero-text">
+        <h2>What is RESHOP?</h2>
+        <p>RESHOP is your go-to place to give pre-loved fashion and home finds a second life. Whether you’re decluttering or hunting for unique vintage pieces, RESHOP is where stories continue through sustainable style.</p>
+      </div>
+    </div>
+
+    <div class="mySlides">
+      <div class="hero-img">
+        <img src="https://m.media-amazon.com/images/S/aplus-media-library-service-media/cc604982-c30b-4afc-988b-e5d8398e2d8a.__CR0,0,970,600_PT0_SX970_V1___.jpg" alt="Sustainable Style">
+      </div>
+      <div class="hero-text">
+        <h2>Sustainable Style</h2>
+        <p>RESHOP promotes mindful fashion choices — helping reduce waste while embracing individuality with unique, pre-loved items.</p>
+      </div>
+    </div>
+
+    <div class="mySlides">
+      <div class="hero-img">
+        <img src="https://oldspitalfieldsmarket.com/cms/2020/02/IMG_4618-720x480.jpg" alt="Fashion with a Story">
+      </div>
+      <div class="hero-text">
+        <h2>Fashion with a Story</h2>
+        <p>Each item has a past. RESHOP helps you pass it forward — making every piece part of a new journey with its next owner.</p>
+      </div>
+    </div>
+
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+  </section>
+
+  <div class="dot-container">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+  </div>
+
+  <div class="section-title">Why Choose RESHOP?</div>
+
+  <section class="reshop-highlights">
+    <div class="reshop-card">
+      <h3>Eco-Friendly</h3>
+      <p>Every purchase helps reduce landfill waste and carbon emissions, contributing to a more sustainable planet.</p>
+    </div>
+    <div class="reshop-card">
+      <h3>Unique Finds</h3>
+      <p>Find one-of-a-kind vintage pieces that express your personality and style, all while shopping smart.</p>
+    </div>
+    <div class="reshop-card">
+      <h3>Community-Driven</h3>
+      <p>RESHOP is built by people like you. Share stories behind your items and connect with others on a greener mission.</p>
+    </div>
+  </section>
+
+  <div class="section-title">Your RESHOP Journey</div>
+
+  <section class="steps-section">
+    <div class="step">
+      <div class="step-img">
+        <img src="https://www.shutterstock.com/image-photo/woman-choosing-outfit-large-wardrobe-260nw-1293384706.jpg" alt="Choose Items"/>
+      </div>
+      <div class="step-text">
+        <div class="step-number">Step 1</div>
+        <h3>Pick Pre-Loved Pieces</h3>
+        <p>Look through your wardrobe for fashion gems you no longer wear — give them a chance to shine again with someone new.</p>
+      </div>
+    </div>
+
+    <div class="step reverse">
+      <div class="step-img">
+        <img src="https://img.pixelz.com/blog/use-smartphone-to-capture-high-quality-product-images/iphone-product-photography-studio-setup-2.jpg" alt="Take Photos"/>
+      </div>
+      <div class="step-text">
+        <div class="step-number">Step 2</div>
+        <h3>Snap & List Your Product</h3>
+        <p>Capture clear, aesthetic photos using your phone. Create a quick, honest listing to share the story of your item.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-img">
+        <img src="https://s.yimg.com/ny/api/res/1.2/V60DBKmWr6mFRJn2LvTN1w--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD02NzU-/https://media.zenfs.com/en/aol_gobankingrates_57/9e10d647a8147a243a39a3723e484219" alt="Sell Product"/>
+      </div>
+      <div class="step-text">
+        <div class="step-number">Step 3</div>
+        <h3>Connect & Sell with Ease</h3>
+        <p>Publish your listing and connect with potential buyers. Once they’re hooked, you’ve helped the planet and someone’s closet!</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="text-align: center; padding-bottom: 60px;">
+    <a href="categories.html" class="sell-btn">Sell Now!!</a>
+  </div>
+
+  <footer style="background-color: #f0f4f4; color: #555; text-align: center; padding: 20px; font-size: 0.9rem;">
+    © 2025 RESHOP. All rights reserved. Designed with ❤️ for a greener tomorrow.
+  </footer>
+
+  <script>
+    let slideIndex = 1;
+    showSlides(slideIndex);
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlides(slideIndex = n);
+    }
+
+    function showSlides(n) {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      let dots = document.getElementsByClassName("dot");
+      if (n > slides.length) {slideIndex = 1}
+      if (n < 1) {slideIndex = slides.length}
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      for (i = 0; i < dots.length; i++) {
+        dots[i].className = dots[i].className.replace(" active", "");
+      }
+      slides[slideIndex - 1].style.display = "flex";
+      dots[slideIndex - 1].className += " active";
+    }
+  </script>
+</body>
+</html>
